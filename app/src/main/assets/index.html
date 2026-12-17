@@ -164,7 +164,7 @@
   @media (orientation: landscape) {
     .osu-logo-wrap { z-index: 5; }
     .title-stage.menu-open .osu-logo-wrap {
-      transform: translateX(-132px) scale(1);
+      transform: translateX(-146px) scale(1);
     }
     .title-menu {
       z-index: 2;
@@ -172,12 +172,12 @@
       transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .title-stage.menu-open .title-menu {
-      transform: translateX(62px);
+      transform: translateX(96px);
     }
     .stable-bar-btn {
       opacity: 0;
-      padding-left: 112px !important;
-      transform: translateX(-90px) scaleX(0.65);
+      padding-left: 56px !important;
+      transform: translateX(-40px) scaleX(0.75);
     }
     .title-stage.menu-open .stable-bar-btn {
       opacity: 1;
@@ -218,7 +218,7 @@
   .title-menu {
     position: absolute;
     width: 100%;
-    max-width: 390px;
+    max-width: 295px;
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -1690,10 +1690,10 @@
     flex-shrink: 0;
   }
   .ss-header-info {
-    flex: 0 0 290px;
-    width: 290px;
-    max-width: 310px;
-    min-width: 230px;
+    flex: 0 0 228px;
+    width: 228px;
+    max-width: 238px;
+    min-width: 200px;
     background: rgba(10, 12, 18, 0.84);
     border: 1px solid rgba(255,255,255,0.14);
     border-left: none !important;
@@ -1729,7 +1729,7 @@
   }
   .ss-top-controls {
     flex: 0 0 auto;
-    width: 190px;
+    width: 162px;
     background: transparent !important;
     border: none !important;
     border-radius: 0 !important;
@@ -1763,9 +1763,9 @@
   .ss-left-col {
     flex: 1;
     min-height: 0;
-    width: 290px !important;
-    min-width: 230px !important;
-    max-width: 310px !important;
+    width: 228px !important;
+    min-width: 200px !important;
+    max-width: 238px !important;
     margin: 0 !important;
     background: rgba(0, 0, 0, 0.72) !important;
     border: 1px solid rgba(255,255,255,0.12);
@@ -1799,7 +1799,7 @@
     position: absolute !important;
     top: 0 !important;
     right: 0 !important;
-    bottom: 0 !important;
+    bottom: 44px !important;
     width: 39vw !important;
     max-width: 440px !important;
     min-width: 210px !important;
@@ -1816,7 +1816,7 @@
     width: 100% !important;
     height: 100% !important;
     margin: 0 !important;
-    padding: 4px 0 60px 20px !important;
+    padding: 4px 0 56px 16px !important;
     overflow-y: scroll !important;
     overflow-x: hidden !important;
     -webkit-overflow-scrolling: touch !important;
@@ -1880,8 +1880,9 @@
     width: 100%; padding: 3px 0 2px 0 !important; display: flex; flex-direction: column; gap: 3px;
   }
   .ss-right-col .song-diff-row {
-    width: calc(100% - 10px) !important;
+    width: calc(100% - 14px) !important;
     margin-left: auto !important;
+    margin-right: 0 !important;
     height: 40px !important;
     min-height: 40px !important;
     padding: 4px 12px !important;
@@ -1891,10 +1892,13 @@
     border-right: none !important;
     color: #ffffff !important;
     display: flex; align-items: center; justify-content: flex-start; gap: 10px;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    transition: width 0.16s ease, box-shadow 0.15s ease;
   }
   .ss-right-col .song-diff-row.active-diff {
-    transform: translateX(-16px) !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    transform: none !important;
     border: 1.5px solid #ffffff !important;
     border-right: none !important;
     box-shadow: 0 0 10px rgba(255,255,255,0.5) !important;
@@ -1934,17 +1938,24 @@
     flex-shrink: 0; white-space: nowrap;
   }
   .ss-osu-corner-btn {
-    position: absolute !important; right: 4px !important; bottom: 4px !important; z-index: 95 !important;
+    position: absolute !important; right: 4px !important; bottom: 4px !important; z-index: 120 !important;
     width: 82px !important; height: 82px !important; font-size: 23px !important;
+    padding: 0 !important; line-height: 1 !important; overflow: hidden !important;
+    -webkit-appearance: none !important; appearance: none !important; outline: none !important;
   }
 
 
   /* ===== V55 OSU!STABLE RESULTS SCREEN (1000049478.jpg) ===== */
   #screen-results {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
     padding: 0 !important;
     justify-content: flex-start !important;
     background-size: cover !important;
     background-position: center !important;
+    overflow: hidden !important;
   }
   #screen-results::before {
     content: "";
@@ -1973,14 +1984,15 @@
   .res-stable-grid {
     position: relative; z-index: 2;
     flex: 1; min-height: 0; width: 100%; box-sizing: border-box;
-    display: grid; grid-template-columns: 1.08fr 0.92fr;
-    gap: 16px; padding: 10px 18px 14px;
+    display: grid; grid-template-columns: 1.06fr 0.94fr;
+    gap: 16px; padding: 8px 18px 46px 0;
     align-items: center;
   }
   .res-stable-left {
     background: rgba(14, 16, 22, 0.86);
     border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 6px;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
     padding: 10px 14px;
     display: flex; flex-direction: column; gap: 8px;
     box-shadow: 0 10px 28px rgba(0,0,0,0.45);
@@ -2037,13 +2049,23 @@
     box-shadow: 0 6px 18px rgba(0,0,0,0.45);
   }
   .res-retry-green:active { transform: scale(0.96); }
-  .res-back-pink {
-    position: absolute; left: 0; bottom: 10px; z-index: 5;
-    background: #ec4899; border: none; border-radius: 0 6px 6px 0;
+  #screen-results > .res-back-pink {
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    z-index: 8 !important;
+    background: #ec4899; border: none; border-radius: 0 6px 0 0;
     color: #fff; font-size: 13px; font-weight: 800;
-    padding: 8px 22px; cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    padding: 9px 26px; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45);
   }
+  #screen-results .rank-badge.rank-SS,
+  #screen-results .rank-badge.rank-S { color: #fde047 !important; text-shadow: 0 0 32px rgba(250,204,21,0.85), 0 6px 18px rgba(0,0,0,0.8) !important; }
+  #screen-results .rank-badge.rank-A { color: #4ade80 !important; text-shadow: 0 0 32px rgba(74,222,128,0.8), 0 6px 18px rgba(0,0,0,0.8) !important; }
+  #screen-results .rank-badge.rank-B { color: #38bdf8 !important; text-shadow: 0 0 32px rgba(56,189,248,0.8), 0 6px 18px rgba(0,0,0,0.8) !important; }
+  #screen-results .rank-badge.rank-C { color: #d946ef !important; text-shadow: 0 0 32px rgba(217,70,239,0.85), 0 6px 18px rgba(0,0,0,0.8) !important; }
+  #screen-results .rank-badge.rank-D,
+  #screen-results .rank-badge.rank-F { color: #f87171 !important; text-shadow: 0 0 32px rgba(248,113,113,0.8), 0 6px 18px rgba(0,0,0,0.8) !important; }
 
 </style>
 </head>
@@ -2163,7 +2185,7 @@
         <button type="button" class="ss-bot-btn" onclick="triggerCustomAudioPick()">+ Файл</button>
       </div>
     </div>
-    <button type="button" class="ss-osu-corner-btn" onpointerdown="triggerOsuCornerStart(event)" onclick="triggerOsuCornerStart(event)">osu!</button>
+    <button type="button" class="ss-osu-corner-btn" ontouchstart="triggerOsuCornerStart(event)" onpointerdown="triggerOsuCornerStart(event)" onclick="triggerOsuCornerStart(event)"><span style="pointer-events:none;">osu!</span></button>
   </div>
 
   <!-- PLAY SCREEN -->
@@ -2753,7 +2775,7 @@
         <div class="setting-row">
           <div class="setting-head"><span>Режим экрана</span></div>
           <div class="seg-row">
-            <button type="button" id="ori-vert" class="seg-btn" onclick="setOrientation('portrait')">Вертикальный</button>
+            
             <button type="button" id="ori-land" class="seg-btn active" onclick="setOrientation('landscape')">Горизонтальный</button>
           </div>
         </div>
@@ -2949,6 +2971,7 @@ const settings = {
   cursorColor: '',
   autoRecord: false,
   activeSkinId: 'skin-classic',
+  modeSkins: { 0: '', 1: '', 2: '', 3: '', 4: '' },
   menuSongId: '',
   maniaScale: 1.15,
   maniaLaneAlpha: 0.40,
@@ -3002,11 +3025,11 @@ function setCursorColor(hex) {
 }
 
 function setOrientation(mode, silent = false) {
-  settings.orientation = mode;
-  document.getElementById('ori-vert').classList.toggle('active', mode === 'portrait');
-  document.getElementById('ori-land').classList.toggle('active', mode === 'landscape');
+  mode = 'landscape';
+  settings.orientation = 'landscape';
+  const _ol = document.getElementById('ori-land'); if (_ol) _ol.classList.add('active');
   const inPlay = document.getElementById('screen-play').classList.contains('active') || document.getElementById('screen-shadow').classList.contains('active');
-  document.getElementById('app').classList.toggle('landscape-mode', inPlay ? (mode === 'landscape') : true);
+  document.getElementById('app').classList.add('landscape-mode');
   if (!silent) saveCfg();
   if (inPlay) {
     try {
@@ -3318,7 +3341,12 @@ function bakeSkinSprites() {
   skinSpriteCache.trail = tc;
 }
 
-function applySkinById(id, keepIfMissing = false) {
+function getSkinIdForMode(mode) {
+  if (settings.modeSkins && settings.modeSkins[mode]) return settings.modeSkins[mode];
+  return settings.activeSkinId || 'skin-classic';
+}
+
+function applySkinById(id, keepIfMissing = false, saveAsDefault = true) {
   const found = skinsList.find(s => s.id === id);
   if (!found && keepIfMissing) return;
   const target = found || BUILTIN_SKINS[0];
@@ -3326,7 +3354,7 @@ function applySkinById(id, keepIfMissing = false) {
   if (!currentSkin.taiko) currentSkin.taiko = BUILTIN_SKINS[0].taiko;
   if (!currentSkin.catch) currentSkin.catch = BUILTIN_SKINS[0].catch;
   if (!currentSkin.mania) currentSkin.mania = BUILTIN_SKINS[0].mania;
-  if (found || !keepIfMissing) {
+  if (saveAsDefault && (found || !keepIfMissing)) {
     settings.activeSkinId = target.id;
     saveCfg();
   }
@@ -3342,32 +3370,98 @@ function openSkinsModal() {
 function closeSkinsModal() { playMenuTick(true); document.getElementById('skins-overlay').classList.remove('open'); }
 function pickSkinFile() { const i = document.getElementById('skin-picker'); i.value = ''; i.click(); }
 
+let skinTargetMode = 'all';
+
+function setSkinTargetMode(m) {
+  skinTargetMode = m;
+  playMenuTick();
+  renderSkinsList();
+}
+
+function resetModeSkin(m) {
+  if (!settings.modeSkins) settings.modeSkins = { 0: '', 1: '', 2: '', 3: '', 4: '' };
+  settings.modeSkins[m] = '';
+  saveCfg();
+  if (Number(m) === currentMode) applySkinById(getSkinIdForMode(currentMode), true, false);
+  playMenuTick();
+  renderSkinsList();
+  showToast(`Для ${MODE_NAMES[m]} выбран общий скин`);
+}
+
 function renderSkinsList() {
   const box = document.getElementById('skins-list');
   box.innerHTML = '';
+  if (!settings.modeSkins) settings.modeSkins = { 0: '', 1: '', 2: '', 3: '', 4: '' };
+
+  // Mode selector tabs so user can assign separate skins per mode
+  const tabBar = document.createElement('div');
+  tabBar.style.cssText = 'display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.12);';
+  const tabs = [['all', 'Общий'], [0, 'osu!'], [1, 'Taiko'], [2, 'Catch'], [3, 'Mania'], [4, 'Orbit']];
+  tabs.forEach(([key, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    const isAct = String(skinTargetMode) === String(key);
+    const hasCustom = key !== 'all' && Boolean(settings.modeSkins[key]);
+    b.className = 'mode-tab' + (isAct ? ' active' : '');
+    b.style.cssText = 'padding:5px 10px;font-size:11px;border:1px solid ' + (hasCustom && !isAct ? 'rgba(56,189,248,0.65)' : 'rgba(255,255,255,0.16)') + ';';
+    b.textContent = label + (hasCustom ? ' •' : '');
+    b.onclick = () => setSkinTargetMode(key);
+    tabBar.appendChild(b);
+  });
+  box.appendChild(tabBar);
+
+  if (skinTargetMode !== 'all' && settings.modeSkins[skinTargetMode]) {
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'back-pill';
+    resetBtn.style.cssText = 'align-self:flex-start;margin-bottom:6px;font-size:11px;padding:4px 10px;';
+    resetBtn.textContent = `Сбросить отдельный скин для ${MODE_NAMES[skinTargetMode]}`;
+    resetBtn.onclick = () => resetModeSkin(skinTargetMode);
+    box.appendChild(resetBtn);
+  }
+
   skinsList.forEach(sk => {
-    const active = sk.id === currentSkin.id;
+    const assignedModes = [0, 1, 2, 3, 4].filter(m => settings.modeSkins[m] === sk.id).map(m => MODE_NAMES[m]);
+    const active = skinTargetMode === 'all'
+      ? (sk.id === settings.activeSkinId)
+      : (settings.modeSkins[skinTargetMode] === sk.id || (!settings.modeSkins[skinTargetMode] && sk.id === settings.activeSkinId));
+    const badges = [];
+    if (sk.id === settings.activeSkinId) badges.push('Общий');
+    assignedModes.forEach(nm => badges.push(nm));
+    const badgeTxt = badges.length ? badges.join(', ') : `${sk.author}`;
+
     const card = document.createElement('div');
     card.className = 'direct-card';
     card.innerHTML = `
-      <div style="display:flex;align-items:center;gap:10px;">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
         <div style="width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #fff, ${sk.cursorColor});border:3px solid ${sk.circleBorder};flex-shrink:0;"></div>
-        <div>
-          <div class="sc-name">${sk.name}</div>
-          <div class="sc-meta">${sk.author} • Все 4 режима</div>
+        <div style="min-width:0;">
+          <div class="sc-name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sk.name}</div>
+          <div class="sc-meta" style="color:${badges.length ? '#7dd3fc' : '#a69bb8'};">${badgeTxt}</div>
         </div>
       </div>
-      <button type="button" class="osu-btn ${active ? 'green' : ''}" style="width:auto;padding:8px 14px;font-size:12px;" onclick="selectSkin('${sk.id}')">${active ? 'Активен ✓' : 'Выбрать'}</button>
+      <button type="button" class="osu-btn ${active ? 'green' : ''}" style="width:auto;padding:8px 14px;font-size:12px;flex-shrink:0;" onclick="selectSkin('${sk.id}')">${active ? 'Активен ✓' : 'Выбрать'}</button>
     `;
     box.appendChild(card);
   });
 }
 
 function selectSkin(id) {
-  applySkinById(id);
+  if (!settings.modeSkins) settings.modeSkins = { 0: '', 1: '', 2: '', 3: '', 4: '' };
+  if (skinTargetMode === 'all') {
+    applySkinById(id, false, true);
+    showToast(`Общий скин: ${currentSkin.name}`);
+  } else {
+    settings.modeSkins[skinTargetMode] = id;
+    saveCfg();
+    if (Number(skinTargetMode) === currentMode) {
+      applySkinById(id, false, false);
+    }
+    const sk = skinsList.find(s => s.id === id);
+    showToast(`${MODE_NAMES[skinTargetMode]}: ${sk ? sk.name : id}`);
+  }
   playMenuTick();
   renderSkinsList();
-  showToast(`Скин: ${currentSkin.name}`);
 }
 
 function isNeededOskEntry(lowPath) {
@@ -4363,7 +4457,7 @@ function goScreen(id) {
       app.classList.add('landscape-mode');
       try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (_) {}
     } else {
-      const wantPortrait = (game && game.mode === 3) || (id === 'screen-shadow' && sh.mode === 3) || settings.orientation === 'portrait';
+      const wantPortrait = (game && game.mode === 3) || (id === 'screen-shadow' && sh.mode === 3);
       app.classList.toggle('landscape-mode', !wantPortrait);
     }
   }
@@ -4528,24 +4622,7 @@ function startTitleMenuEffects() {
       ctx.restore();
     }
 
-    // 3. Radial visualizer bars around the osu! ball (44 bars, fast single path)
-    const bars = 44;
-    const pulse = Math.pow(1 - beatPhase, 2);
-    ctx.save();
-    ctx.strokeStyle = menuMusicPlaying ? 'rgba(255, 130, 195, 0.55)' : 'rgba(192, 132, 252, 0.35)';
-    ctx.lineWidth = 3;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    for (let i = 0; i < bars; i++) {
-      const ang = (Math.PI * 2 * i) / bars + now * 0.00022;
-      const amp = (menuMusicPlaying ? 26 : 12) * (0.4 + 0.6 * Math.abs(Math.sin(now * 0.004 + i * 0.7))) + pulse * (menuMusicPlaying ? 24 : 10);
-      const r0 = baseR + 10;
-      const r1 = r0 + amp;
-      ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
-      ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
-    }
-    ctx.stroke();
-    ctx.restore();
+    // 3. Radial visualizer bars removed per user request
 
     // 4. Tap ripples
     menuFx.tapRipples = menuFx.tapRipples.filter(rp => now - rp.born < 450);
@@ -4597,6 +4674,7 @@ function selectMode(m) {
   playMenuTick();
   currentMode = m;
   document.querySelectorAll('#mode-tabs .mode-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.mode) === m));
+  if (typeof getSkinIdForMode === 'function') applySkinById(getSkinIdForMode(m), true, false);
   updateProfileCornerBadge();
   renderSongSelect();
 }
@@ -4859,6 +4937,12 @@ function renderSongSelect() {
     `;
     card.onclick = () => {
       playMenuTick();
+      if (expandedSongIdx === idx) {
+        expandedSongIdx = -1;
+        window._lastRenderedExpIdx = -1;
+        wrap.classList.remove('expanded');
+        return;
+      }
       const changed = (selectedSongIdx !== idx);
       selectedSongIdx = idx;
       expandedSongIdx = idx;
@@ -5537,9 +5621,9 @@ function renderPrePlayMods() {
 
 function triggerOsuCornerStart(e) {
   if (e && e.type === 'pointerdown' && e.button === 2) return;
-  if (e) e.stopPropagation();
+  if (e) { e.stopPropagation(); if (e.cancelable && e.type !== 'click') e.preventDefault(); }
   const now = Date.now();
-  if (window._osuGoTs && now - window._osuGoTs < 450) return;
+  if (window._osuGoTs && now - window._osuGoTs < 350) return;
   window._osuGoTs = now;
   openPrePlayModal();
 }
@@ -5634,7 +5718,7 @@ function confirmStartMap() { saveCfg();
       document.documentElement.requestFullscreen().catch(() => {});
     }
     if (screen.orientation && screen.orientation.lock) {
-      screen.orientation.lock(isMania ? 'portrait' : (settings.orientation === 'landscape' ? 'landscape' : 'portrait')).catch(() => {});
+      screen.orientation.lock(isMania ? 'portrait' : 'landscape').catch(() => {});
     }
   } catch (_) {}
   startSelectedMap(prePlayRecordEnabled);
@@ -5643,6 +5727,8 @@ function confirmStartMap() { saveCfg();
 async function startSelectedMap(recordEnabled = false) {
   stopMenuMusic();
   const song = songs[selectedSongIdx], diff = song.diffs[selectedDiffIdx];
+  const _launchMode = (diff && diff.nativeMode !== undefined) ? diff.nativeMode : currentMode;
+  if (typeof getSkinIdForMode === 'function') applySkinById(getSkinIdForMode(_launchMode), true, false);
   ensureAudio();
 
   if (!song.audioBuffer) {
@@ -5966,33 +6052,54 @@ function flashKeyOverlay(idx) {
 // ---------- INPUT HANDLERS ----------
 function triggerTaikoHit(side, w, h) {
   if (!game || game.paused || game.finished) return;
-  const nowMs = getGameTimeMs(), trackY = h * 0.44, hitX = Math.max(58, w * 0.16);
-  if (side === 'don') game.taikoFlash.don = performance.now(); else game.taikoFlash.kat = performance.now();
+  const nowMs = getGameTimeMs(), trackY = h * 0.42, hitX = Math.max(96, w * 0.18);
+  const perf = performance.now();
+  if (side === 'don') game.taikoFlash.don = perf; else game.taikoFlash.kat = perf;
 
+  // 1. Prioritize closest don/kat note within the hit window
+  let bestNote = null, bestAbs = Infinity;
   for (const obj of game.objects) {
     if (obj.hit || obj.missed) continue;
-    if (obj.kind === 'drumroll' && nowMs >= obj.time && nowMs <= obj.endTime) {
-      obj.hits++; game.score += 50; playHitsound(0, obj.vol || 100, 'taiko-' + side);
-      spawnHitParticles(hitX, trackY, '#ffd54f', 5); return;
+    if (obj.kind !== 'don' && obj.kind !== 'kat') continue;
+    const adt = Math.abs(nowMs - obj.time);
+    if (adt <= game.w50 + 45 && adt < bestAbs) {
+      bestAbs = adt; bestNote = obj;
     }
-    if (obj.kind === 'swell' && nowMs >= obj.time && nowMs <= obj.endTime) {
-      obj.hits++; playHitsound(0, obj.vol || 100, 'taiko-' + side);
+  }
+  if (bestNote) {
+    const dt = nowMs - bestNote.time;
+    if (bestNote.kind === side) {
+      bestNote.hit = true;
+      const pts = Math.abs(dt) <= game.w300 ? 300 : 100;
+      registerJudgment(bestNote, pts, String(pts), pts === 300 ? '#66eeff' : '#66ff88', hitX, trackY - 24, dt, 'taiko-' + side);
+      if (game.taikoFlyers) {
+        const tk = currentSkin.taiko || BUILTIN_SKINS[0].taiko;
+        game.taikoFlyers.push({ x: hitX, y: trackY, col: side === 'don' ? (tk.don || '#ef4444') : (tk.kat || '#38bdf8'), born: perf });
+      }
+    } else {
+      bestNote.missed = true;
+      registerJudgment(null, 0, 'X', '#ff4d6d', hitX, trackY - 24);
+    }
+    return;
+  }
+
+  // 2. Drumroll (long yellow bar): stays intact, any button (don or kat) gives bonus points, zero penalty if skipped
+  for (const obj of game.objects) {
+    if (obj.hit || obj.missed) continue;
+    if (obj.kind === 'drumroll' && nowMs >= obj.time - 80 && nowMs <= obj.endTime + 60) {
+      obj.hits = (obj.hits || 0) + 1;
+      game.score += 100;
+      playHitsound(0, obj.vol || 100, 'taiko-' + side);
+      spawnHitParticles(hitX, trackY, side === 'don' ? '#ff6b81' : '#38bdf8', 5);
+      return;
+    }
+    if (obj.kind === 'swell' && nowMs >= obj.time - 60 && nowMs <= obj.endTime + 60) {
+      obj.hits = (obj.hits || 0) + 1;
+      game.score += 100;
+      playHitsound(0, obj.vol || 100, 'taiko-' + side);
       spawnHitParticles(hitX, trackY, '#ffe066', 6);
       if (obj.hits >= obj.need) { obj.hit = true; registerJudgment({ comboColor: '#ffe066' }, 300, '300', '#ffe066', hitX, trackY - 26, 0, 'taiko-don'); }
       return;
-    }
-    if (obj.kind === 'don' || obj.kind === 'kat') {
-      const dt = nowMs - obj.time;
-      if (Math.abs(dt) <= game.w50 + 40) {
-        if (obj.kind === side) {
-          obj.hit = true;
-          const pts = Math.abs(dt) <= game.w300 ? 300 : 100;
-          registerJudgment(obj, pts, String(pts), pts === 300 ? '#66eeff' : '#66ff88', hitX, trackY - 24, dt, 'taiko-' + side);
-        } else {
-          obj.missed = true; registerJudgment(null, 0, 'X', '#ff4d6d', hitX, trackY - 24);
-        }
-        return;
-      }
     }
   }
   playHitsound(0, 80, 'taiko-' + side);
@@ -6599,8 +6706,7 @@ function updateStandardMode(pf, canvasEl, nowMs, isAuto) {
 }
 
 function renderStandardMode(ctx, pf, w, h, nowMs, perfNow, isHD, kiai, pulseGlow) {
-  ctx.strokeStyle = kiai ? `rgba(255, 210, 90, ${0.3 + 0.35 * pulseGlow})` : `rgba(255, 102, 170, ${0.18 + 0.16 * pulseGlow})`;
-  ctx.lineWidth = 2; ctx.strokeRect(pf.pfX, pf.pfY, pf.pfW, pf.pfH);
+  /* playfield border removed per user request */
 
   game.ripples = game.ripples.filter(rp => perfNow - rp.born < 320);
   for (const rp of game.ripples) {
@@ -6754,7 +6860,7 @@ function renderStandardMode(ctx, pf, w, h, nowMs, perfNow, isHD, kiai, pulseGlow
 
 // ---------- MODE 1: OSU!TAIKO (WITH CLASSIC FACES & DRUM) ----------
 function updateTaikoMode(w, h, nowMs, isAuto) {
-  const trackY = h * 0.44, hitX = Math.max(66, w * 0.16);
+  const trackY = h * 0.42, hitX = Math.max(96, w * 0.18);
   for (const obj of game.objects) {
     if (obj.hit || obj.missed) continue;
     if (isAuto) {
@@ -6823,11 +6929,10 @@ function renderTaikoMode(ctx, w, h, nowMs, perfNow, kiai) {
 
     if (obj.kind === 'drumroll') {
       const ex = hitX + (obj.endTime - nowMs) * scrollPxPerMs;
-      const drawX = (nowMs >= obj.time && obj.hits > 0) ? Math.max(hitX, x) : x;
-      const drawW = Math.max(24, ex - drawX);
-      if (ex > hitX - 8) {
-        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.roundRect(drawX, trackY - 22, drawW, 44, 22); ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke();
+      const drawW = Math.max(44, ex - x);
+      if (ex > -80 && x < w + 80) {
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.roundRect(x, trackY - 22, drawW, 44, 22); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke();
       }
     } else if (obj.kind === 'swell') {
       ctx.beginPath(); ctx.arc(x, trackY, 34, 0, Math.PI * 2); ctx.fillStyle = '#f59e0b'; ctx.fill();
@@ -6845,11 +6950,14 @@ function renderTaikoMode(ctx, w, h, nowMs, perfNow, kiai) {
   // Bottom 4-zone touch drum pad (KAT | DON | DON | KAT)
   const padY = h - 78, padH = 66, kw = w / 4;
   const labels = ['KAT', 'DON', 'DON', 'KAT'];
+  const donLit = (perfNow - game.taikoFlash.don) < 130;
+  const katLit = (perfNow - game.taikoFlash.kat) < 130;
   for (let i = 0; i < 4; i++) {
     const isDon = i === 1 || i === 2;
-    ctx.fillStyle = isDon ? 'rgba(236,72,153,0.16)' : 'rgba(56,189,248,0.16)';
-    ctx.strokeStyle = isDon ? (tk.don || '#ec4899') : (tk.kat || '#38bdf8');
-    ctx.lineWidth = 1.5;
+    const lit = isDon ? donLit : katLit;
+    ctx.fillStyle = isDon ? (lit ? 'rgba(239,68,68,0.52)' : 'rgba(239,68,68,0.18)') : (lit ? 'rgba(56,189,248,0.52)' : 'rgba(56,189,248,0.18)');
+    ctx.strokeStyle = isDon ? (tk.don || '#ef4444') : (tk.kat || '#38bdf8');
+    ctx.lineWidth = lit ? 3 : 1.5;
     ctx.beginPath(); ctx.roundRect(i * kw + 5, padY, kw - 10, padH, 10); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = '800 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(labels[i], i * kw + kw / 2, padY + padH / 2);
@@ -7419,18 +7527,10 @@ function drawHitCircle(ctx, x, y, r, color, num, timeToHit, arMs, isHD) {
       tctx.fillRect(0, 0, sz, sz);
       tctx.globalCompositeOperation = 'destination-in';
       tctx.drawImage(hcImg, cx - r, cy - r, r * 2, r * 2);
-      // Fallback tinted gray base ball underneath .osk texture (fills transparent centers!)
-      const bgBall = octx.createRadialGradient(cx, cy - r * 0.22, r * 0.08, cx, cy, r * 0.96);
-      bgBall.addColorStop(0, '#464a58');
-      bgBall.addColorStop(0.65, '#252834');
-      bgBall.addColorStop(1, '#161820');
+      // Solid black base center underneath custom .osk texture (fills transparent centers cleanly)
       octx.beginPath(); octx.arc(cx, cy, r * 0.94, 0, Math.PI * 2);
-      octx.fillStyle = bgBall; octx.fill();
-      octx.save();
-      octx.globalAlpha = 0.30;
-      octx.fillStyle = color;
-      octx.beginPath(); octx.arc(cx, cy, r * 0.94, 0, Math.PI * 2); octx.fill();
-      octx.restore();
+      octx.fillStyle = '#000000';
+      octx.fill();
 
       octx.drawImage(tintC, 0, 0);
       if (ovImg && ovImg.complete && ovImg.naturalWidth > 0) {
@@ -10226,7 +10326,7 @@ window.addEventListener('load', async () => {
     if (!app) return;
     const inPlay = document.getElementById('screen-play').classList.contains('active') || document.getElementById('screen-shadow').classList.contains('active');
     if (!inPlay) { app.classList.add('landscape-mode'); return; }
-    if ((game && game.mode === 3) || (document.getElementById('screen-shadow').classList.contains('active') && sh.mode === 3) || settings.orientation === 'portrait') {
+    if ((game && game.mode === 3) || (document.getElementById('screen-shadow').classList.contains('active') && sh.mode === 3)) {
       app.classList.remove('landscape-mode');
       return;
     }
