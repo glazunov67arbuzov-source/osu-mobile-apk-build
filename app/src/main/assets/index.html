@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -940,9 +941,10 @@
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    visibility: hidden;
+    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.48s;
   }
-  #play-intro-banner.open { opacity: 1; }
+  #play-intro-banner.open { opacity: 1; visibility: visible; transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s; }
   .intro-band {
     width: 100%;
     background: rgba(8, 8, 14, 0.78);
@@ -961,7 +963,7 @@
     position: absolute;
     right: 16px;
     bottom: 24px;
-    pointer-events: auto;
+    pointer-events: none;
     background: rgba(20, 16, 28, 0.85);
     border: 1px solid rgba(244, 114, 182, 0.65);
     border-radius: 4px;
@@ -972,6 +974,7 @@
     cursor: pointer;
     transition: background 0.15s ease, transform 0.12s ease;
   }
+  #play-intro-banner.open .intro-skip-btn { pointer-events: auto; }
   .intro-skip-btn:active { transform: scale(0.95); }
   @keyframes resPopIn {
     0% { opacity: 0; transform: scale(1.65); }
@@ -2512,7 +2515,7 @@
       <div class="top-bar">
         <span style="font-size:16px;font-weight:800;">Выбери карту для редактирования</span>
         <div style="display:flex;gap:6px;">
-          <button type="button" class="back-pill" style="background:rgba(34,197,94,0.28);border-color:#22c55e;color:#fff;" onclick="document.getElementById('ed-load-overlay').classList.remove('open');newEditorMap();openEditorMetaModal();">+ Новая карта</button>
+          <button type="button" class="back-pill" style="background:rgba(34,197,94,0.28);border-color:#22c55e;color:#fff;" onclick="document.getElementById('ed-load-overlay').classList.remove('open');newEditorMap();openEditor(false);openEditorMetaModal();">+ Новая карта</button>
           <button type="button" class="back-pill" onclick="document.getElementById('ed-load-overlay').classList.remove('open')">Закрыть</button>
         </div>
       </div>
@@ -2726,10 +2729,7 @@
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><div class="top-title">Скины</div><span id="coins-badge-skins" style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(245,158,11,0.22);border:1px solid #f59e0b;color:#fde047;">0 монет</span><button type="button" class="back-pill" style="background:linear-gradient(135deg,#f59e0b,#b45309);border-color:#fde047;" onclick="openShopModal()">Магазин скинов</button></div>
         <button type="button" class="back-pill" onclick="closeSkinsModal()">Закрыть</button>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="osu-btn cyan" style="flex:1; padding:9px;" onclick="pickSkinFile()">+ Установить свой скин (.osk / .zip)</button>
-        <a href="https://osuskins.net/" target="_blank" rel="noopener noreferrer" class="osu-btn purple" style="flex:1; padding:9px; text-decoration:none;">Каталог скинов (osuskins.net)</a>
-      </div>
+
       <div id="skins-list" class="direct-results"></div>
     </div>
   </div>
@@ -2891,7 +2891,6 @@
   <input type="file" id="sep-osu-picker" multiple accept=".osu,.txt" style="display:none" onchange="onSepOsuPicked(event)">
   <input type="file" id="sep-aud-picker" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" style="display:none" onchange="onSepAudPicked(event)">
   <input type="file" id="sep-img-picker" accept="image/*,video/*,.jpg,.jpeg,.png,.webp,.mp4,.webm" style="display:none" onchange="onSepImgPicked(event)">
-  <input type="file" id="skin-picker" accept="*/*" style="display:none" onchange="onSkinPicked(event)">
   <div id="toast" class="toast"></div>
 </div>
 
@@ -3341,9 +3340,10 @@ function bakeSkinSprites() {
   skinSpriteCache.trail = tc;
 }
 
+function isOskSkinId(id) { return typeof id === 'string' && id.startsWith('osk-'); }
 function getSkinIdForMode(mode) {
-  if (settings.modeSkins && settings.modeSkins[mode]) return settings.modeSkins[mode];
-  return settings.activeSkinId || 'skin-classic';
+  if (settings.modeSkins && settings.modeSkins[mode] && !isOskSkinId(settings.modeSkins[mode])) return settings.modeSkins[mode];
+  return (settings.activeSkinId && !isOskSkinId(settings.activeSkinId)) ? settings.activeSkinId : 'skin-classic';
 }
 
 function applySkinById(id, keepIfMissing = false, saveAsDefault = true) {
@@ -3368,7 +3368,7 @@ function openSkinsModal() {
   document.getElementById('skins-overlay').classList.add('open');
 }
 function closeSkinsModal() { playMenuTick(true); document.getElementById('skins-overlay').classList.remove('open'); }
-function pickSkinFile() { const i = document.getElementById('skin-picker'); i.value = ''; i.click(); }
+function pickSkinFile() { showToast('Загрузка своих скинов отключена'); }
 
 let skinTargetMode = 'all';
 
@@ -3420,7 +3420,7 @@ function renderSkinsList() {
     box.appendChild(resetBtn);
   }
 
-  skinsList.forEach(sk => {
+  skinsList.filter(sk => !isOskSkinId(sk.id)).forEach(sk => {
     const assignedModes = [0, 1, 2, 3, 4].filter(m => settings.modeSkins[m] === sk.id).map(m => MODE_NAMES[m]);
     const active = skinTargetMode === 'all'
       ? (sk.id === settings.activeSkinId)
@@ -3547,7 +3547,7 @@ function saveLiteOskSkin(sk, circleBytes, overlayBytes, approachBytes) {
     }
   } catch (_) {}
 }
-function restoreLiteOskSkins(extraList) {
+function restoreLiteOskSkins(extraList) { return;
   let arr = [];
   try { arr = JSON.parse(localStorage.getItem('osu_saved_osk_lite_v1') || '[]'); } catch (_) {}
   if (Array.isArray(extraList)) {
@@ -3667,6 +3667,7 @@ async function importOskBuffer(buf, idKey) {
 }
 
 async function onSkinPicked(ev) {
+  showToast('Загрузка своих скинов отключена'); return;
   const file = ev.target.files && ev.target.files[0];
   if (!file) return;
   try {
@@ -4336,7 +4337,8 @@ function prepareModeObjects(rawObjs, mode, keyCount = 4) {
         stackedCount++;
       }
     }
-    if (cloned.length > 4 && stackedCount / cloned.length > 0.55) {
+    let uniqueY = new Set(cloned.filter(o => o.type !== 'spinner').map(o => Math.round(o.y * 50)));
+    if (cloned.length > 4 && (stackedCount / cloned.length > 0.55 || uniqueY.size <= 3)) {
       let cx = 0.5, cy = 0.5, ang = 0.4;
       for (let i = 0; i < cloned.length; i++) {
         const o = cloned[i];
@@ -5791,7 +5793,7 @@ async function startSelectedMap(recordEnabled = false) {
     popups: [], ripples: [], bursts: [], hitErrors: [], allHitErrors: [],
     cursors: new Map(), catcherX: 0.5, maniaDown: new Array(keyCount).fill(false),
     orbitDown: new Array(8).fill(false), orbitFlash: new Array(8).fill(0), orbitPointers: new Map(),
-    taikoFlash: { don: 0, kat: 0 }, m1Count: 0, m2Count: 0, shakeUntil: 0,
+    taikoFlash: { don: 0, kat: 0, donL: 0, donR: 0, katL: 0, katR: 0 }, m1Count: 0, m2Count: 0, shakeUntil: 0,
     paused: false, failed: false, finished: false, startCtxTime: 0, pauseOffsetSec: 0,
     durationMs: song.audioBuffer.duration * 1000, sourceNode: null, gainNode: null,
     hasVideo: Boolean(videoUrl), videoOffset: diff.videoOffset || 0
@@ -6050,11 +6052,15 @@ function flashKeyOverlay(idx) {
 }
 
 // ---------- INPUT HANDLERS ----------
-function triggerTaikoHit(side, w, h) {
+function triggerTaikoHit(side, w, h, zoneIdx = -1) {
   if (!game || game.paused || game.finished) return;
   const nowMs = getGameTimeMs(), trackY = h * 0.42, hitX = Math.max(96, w * 0.18);
   const perf = performance.now();
   if (side === 'don') game.taikoFlash.don = perf; else game.taikoFlash.kat = perf;
+  if (zoneIdx === 0) game.taikoFlash.katL = perf;
+  else if (zoneIdx === 1) game.taikoFlash.donL = perf;
+  else if (zoneIdx === 2) game.taikoFlash.donR = perf;
+  else if (zoneIdx === 3) game.taikoFlash.katR = perf;
 
   // 1. Prioritize closest don/kat note within the hit window
   let bestNote = null, bestAbs = Infinity;
@@ -6385,11 +6391,13 @@ function handlePointerPress(clientX, clientY, pointerId) {
   if (!game || game.paused || game.finished || activeMods.has('AT')) return;
   playClickSound();
   const c = document.getElementById('play-canvas'), rect = c.getBoundingClientRect();
-  const px = clientX - rect.left, py = clientY - rect.top, w = c._cssW || 360, h = c._cssH || 640;
+  const rw = rect.width || c._cssW || 360, rh = rect.height || c._cssH || 640;
+  const px = clientX - rect.left, py = clientY - rect.top, w = c._cssW || rw, h = c._cssH || rh;
 
   if (game.mode === 1) {
-    const isDonZone = (px >= w * 0.25 && px <= w * 0.75);
-    triggerTaikoHit(isDonZone ? 'don' : 'kat', w, h);
+    const zoneIdx = Math.max(0, Math.min(3, Math.floor((px / rw) * 4)));
+    const isDonZone = (zoneIdx === 1 || zoneIdx === 2);
+    triggerTaikoHit(isDonZone ? 'don' : 'kat', w, h, zoneIdx);
     return;
   }
   if (game.mode === 2) { game.cursors.set(pointerId, { x: px, y: py, down: true }); game.catcherX = Math.max(0.08, Math.min(0.92, px / w)); return; }
@@ -6950,11 +6958,19 @@ function renderTaikoMode(ctx, w, h, nowMs, perfNow, kiai) {
   // Bottom 4-zone touch drum pad (KAT | DON | DON | KAT)
   const padY = h - 78, padH = 66, kw = w / 4;
   const labels = ['KAT', 'DON', 'DON', 'KAT'];
-  const donLit = (perfNow - game.taikoFlash.don) < 130;
-  const katLit = (perfNow - game.taikoFlash.kat) < 130;
+  const tf = game.taikoFlash;
+  const zoneLit = [
+    (perfNow - (tf.katL || 0)) < 130,
+    (perfNow - (tf.donL || 0)) < 130,
+    (perfNow - (tf.donR || 0)) < 130,
+    (perfNow - (tf.katR || 0)) < 130
+  ];
+  const anyZoneLit = zoneLit.some(Boolean);
+  const donLit = (perfNow - tf.don) < 130;
+  const katLit = (perfNow - tf.kat) < 130;
   for (let i = 0; i < 4; i++) {
     const isDon = i === 1 || i === 2;
-    const lit = isDon ? donLit : katLit;
+    const lit = anyZoneLit ? zoneLit[i] : (isDon ? donLit : katLit);
     ctx.fillStyle = isDon ? (lit ? 'rgba(239,68,68,0.52)' : 'rgba(239,68,68,0.18)') : (lit ? 'rgba(56,189,248,0.52)' : 'rgba(56,189,248,0.18)');
     ctx.strokeStyle = isDon ? (tk.don || '#ef4444') : (tk.kat || '#38bdf8');
     ctx.lineWidth = lit ? 3 : 1.5;
@@ -7010,8 +7026,8 @@ function getManiaMetrics(w, h, kCount) {
   const laneW = Math.min(86 * sc, (w * 0.94) / kCount);
   const totalW = laneW * kCount;
   const startX = (w - totalW) / 2;
-  const judgeY = h - Math.round(104 * Math.min(1.22, sc));
   const noteR = Math.min(laneW * 0.40, 28 * sc);
+  const judgeY = h - Math.round(noteR + 10);
   return { laneW, totalW, startX, judgeY, noteR };
 }
 function updateManiaMode(w, h, nowMs, isAuto) {
@@ -7969,13 +7985,16 @@ function setEditorBpm(v) {
 }
 function openEditor(showListFirst = false) {
   ensureAudio(); playMenuTick();
+  if (showListFirst) {
+    openEditorLoadModal();
+    return;
+  }
   stopMenuMusic();
   goScreen('screen-editor');
   if (document.getElementById('ed-mode-sel')) document.getElementById('ed-mode-sel').value = String(ed.mode || 0);
   if (document.getElementById('ed-bpm-inp')) document.getElementById('ed-bpm-inp').value = String(ed.bpm || 140);
   setEditorMode(ed.mode || 0);
   renderEditorDiffSelect();
-  if (showListFirst) openEditorLoadModal();
   resizeEditorCanvas();
   renderEditorLoop();
 }
@@ -8090,9 +8109,10 @@ function openEditorLoadModal() {
           <div class="sc-name">${s.title}</div>
           <div class="sc-meta">${s.artist} • ${s.bpm} BPM • ${s.diffs.length} сл.</div>
         </div>
-        <div style="display:flex;gap:6px;flex-shrink:0;">
-          <button type="button" class="osu-btn ed-play-custom-btn" style="width:auto;padding:7px 12px;font-size:12px;">▶ Играть</button>
-          <button type="button" class="osu-btn cyan ed-open-custom-btn" style="width:auto;padding:7px 12px;font-size:12px;">Открыть</button>
+        <div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
+          <button type="button" class="osu-btn ed-play-custom-btn" style="width:auto;padding:7px 10px;font-size:12px;">▶ Играть</button>
+          <button type="button" class="osu-btn green ed-pub-custom-btn" style="width:auto;padding:7px 10px;font-size:12px;">Опубликовать</button>
+          <button type="button" class="osu-btn cyan ed-open-custom-btn" style="width:auto;padding:7px 10px;font-size:12px;">Открыть</button>
         </div>
       `;
       card.querySelector('.ed-play-custom-btn').onclick = () => {
@@ -8104,9 +8124,14 @@ function openEditorLoadModal() {
         currentMode = (s.diffs[0] && s.diffs[0].nativeMode !== undefined) ? s.diffs[0].nativeMode : 0;
         startSelectedMap(false);
       };
+      card.querySelector('.ed-pub-custom-btn').onclick = () => {
+        document.getElementById('ed-load-overlay').classList.remove('open');
+        openPublishModal(s.id);
+      };
       card.querySelector('.ed-open-custom-btn').onclick = () => {
         document.getElementById('ed-load-overlay').classList.remove('open');
         loadSongIntoEditor(s, 0);
+        openEditor(false);
         showToast(`Открыта карта: ${s.title}`);
       };
       list.appendChild(card);
@@ -9267,24 +9292,28 @@ function renderShadowLoop() {
 }
 
 
-function openPublishModal() {
-  const s = songs[selectedSongIdx];
+let pendingPublishSongId = null;
+function openPublishModal(songId = null) {
+  const s = songId ? songs.find(x => x.id === songId) : songs[selectedSongIdx];
   if (!s || !s.isOriginalCustom) {
     showToast('Публиковать можно только свои созданные карты!');
     return;
   }
+  pendingPublishSongId = s.id;
   playMenuTick();
   document.getElementById('pub-title').value = s.title || '';
   document.getElementById('pub-artist').value = s.artist || '';
   document.getElementById('publish-overlay').classList.add('open');
 }
 function closePublishModal() {
+  pendingPublishSongId = null;
   playMenuTick(true);
   document.getElementById('publish-overlay').classList.remove('open');
 }
 function submitPublishMap() {
-  const s = songs[selectedSongIdx];
+  const s = pendingPublishSongId ? songs.find(x => x.id === pendingPublishSongId) : songs[selectedSongIdx];
   if (!s || !s.isOriginalCustom) return;
+  pendingPublishSongId = null;
   const title = document.getElementById('pub-title').value.trim() || s.title;
   const creator = document.getElementById('pub-creator').value.trim() || 'Player';
   const artist = document.getElementById('pub-artist').value.trim() || s.artist;
@@ -10328,10 +10357,7 @@ window.addEventListener('load', async () => {
     if (!app) return;
     const inPlay = document.getElementById('screen-play').classList.contains('active') || document.getElementById('screen-shadow').classList.contains('active');
     if (!inPlay) { app.classList.add('landscape-mode'); return; }
-    if ((game && game.mode === 3) || (document.getElementById('screen-shadow').classList.contains('active') && sh.mode === 3)) {
-      app.classList.remove('landscape-mode');
-      return;
-    }
+    app.classList.add('landscape-mode');
     app.classList.add('landscape-mode');
   }
   syncViewportOrientation();
